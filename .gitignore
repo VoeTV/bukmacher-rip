@@ -35,6 +35,7 @@ out/
 .turbo/
 dist/
 build/
+*.tsbuildinfo
 
 # Editors / OS
 .vscode/
