@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  @apply bg-background text-slate-100;
+  min-height: 100vh;
+}
+
+a {
+  @apply text-accent hover:underline;
+}
