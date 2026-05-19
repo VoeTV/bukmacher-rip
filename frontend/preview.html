@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bukmacher-rip - podgląd dashboardu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+    <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: "#0b1220",
+              surface: "#111a2e",
+              surfaceLight: "#1a2540",
+              accent: "#10b981",
+              warn: "#f59e0b",
+              danger: "#ef4444",
+              muted: "#64748b",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root { color-scheme: dark; }
+      html, body { background: #0b1220; color: #f1f5f9; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      a { color: #10b981; }
+      a:hover { text-decoration: underline; }
+      .pill-high { background: rgba(16,185,129,.15); color: #10b981; }
+      .pill-med  { background: rgba(245,158,11,.15); color: #f59e0b; }
+    </style>
+  </head>
+  <body>
+    <header class="border-b border-surfaceLight bg-surface">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <div>
+          <h1 class="text-xl font-semibold tracking-tight">
+            <span class="text-accent">●</span> bukmacher-rip
+          </h1>
+          <p class="text-xs text-muted">Analiza bukmacherska z modelem ML i Kelly Criterion</p>
+        </div>
+        <nav class="flex gap-4 text-sm">
+          <a href="#">Dashboard</a>
+          <a href="#">API</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-6 py-8 space-y-8">
+      <!-- TOP TYDZIEN AKO -->
+      <section class="space-y-4 rounded-lg border border-surfaceLight bg-surface p-5">
+        <header class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold">🏆 TOP TYDZIEŃ AKO</h2>
+          <span class="text-xs text-muted">horyzont: 14 dni</span>
+        </header>
+
+        <div class="grid grid-cols-2 gap-4 rounded-md bg-surfaceLight/40 p-4 sm:grid-cols-4">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-muted">Łączny kurs</div>
+            <div class="text-xl font-bold">7.42</div>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-muted">P(AKO)</div>
+            <div class="text-xl font-bold text-accent">42.8%</div>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-muted">EV</div>
+            <div class="text-xl font-bold">+217.8%</div>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-muted">Sugerowany stake</div>
+            <div class="text-xl font-bold">38.40 PLN</div>
+            <div class="text-[11px] text-muted">3.84%</div>
+          </div>
+        </div>
+
+        <ol class="divide-y divide-surfaceLight rounded-md border border-surfaceLight">
+          <li class="flex items-center justify-between px-4 py-3">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-xs text-muted">1. Premier League · pon, 25 maj 21:00</span>
+              <span class="font-medium">Manchester City <span class="text-muted">vs</span> Bournemouth</span>
+              <span class="text-sm text-accent">Wygrana gospodarza (1)</span>
+            </div>
+            <div class="text-right text-sm">
+              <div class="text-muted">P 86.2%</div>
+              <div class="font-semibold">1.32</div>
+            </div>
+          </li>
+          <li class="flex items-center justify-between px-4 py-3">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-xs text-muted">2. La Liga · wt, 26 maj 21:30</span>
+              <span class="font-medium">Real Madrid <span class="text-muted">vs</span> Cadiz</span>
+              <span class="text-sm text-accent">Wygrana gospodarza (1)</span>
+            </div>
+            <div class="text-right text-sm">
+              <div class="text-muted">P 84.0%</div>
+              <div class="font-semibold">1.35</div>
+            </div>
+          </li>
+          <li class="flex items-center justify-between px-4 py-3">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-xs text-muted">3. Bundesliga · sob, 30 maj 15:30</span>
+              <span class="font-medium">Bayern Munich <span class="text-muted">vs</span> Heidenheim</span>
+              <span class="text-sm text-accent">Powyżej 2.5 gola</span>
+            </div>
+            <div class="text-right text-sm">
+              <div class="text-muted">P 81.7%</div>
+              <div class="font-semibold">1.45</div>
+            </div>
+          </li>
+          <li class="flex items-center justify-between px-4 py-3">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-xs text-muted">4. Serie A · ndz, 31 maj 20:45</span>
+              <span class="font-medium">Inter Milan <span class="text-muted">vs</span> Lecce</span>
+              <span class="text-sm text-accent">Wygrana gospodarza (1)</span>
+            </div>
+            <div class="text-right text-sm">
+              <div class="text-muted">P 82.1%</div>
+              <div class="font-semibold">1.40</div>
+            </div>
+          </li>
+          <li class="flex items-center justify-between px-4 py-3">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-xs text-muted">5. Ekstraklasa · pt, 29 maj 18:00</span>
+              <span class="font-medium">Lech Poznan <span class="text-muted">vs</span> Puszcza</span>
+              <span class="text-sm text-accent">Obie drużyny strzelą - TAK</span>
+            </div>
+            <div class="text-right text-sm">
+              <div class="text-muted">P 78.5%</div>
+              <div class="font-semibold">1.55</div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- DZISIEJSZE PEWNIAKI -->
+      <section class="space-y-4">
+        <h2 class="text-lg font-semibold">🎯 Dzisiejsze pewniaki</h2>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="rounded-lg border border-surfaceLight bg-surface p-4">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>Premier League</span>
+              <span>wt, 19 maj 21:00</span>
+            </div>
+            <h3 class="mt-2 font-medium">Liverpool <span class="text-muted">vs</span> Crystal Palace</h3>
+            <div class="mt-2 text-sm">Typ: <span class="font-semibold">Wygrana gospodarza (1)</span></div>
+            <div class="mt-3 flex items-end justify-between">
+              <div>
+                <div class="text-xs text-muted">Prawdopodobieństwo</div>
+                <div class="text-2xl font-bold text-accent">87.4%</div>
+                <div class="text-[11px] uppercase tracking-wider text-muted">HIGH confidence</div>
+              </div>
+              <div class="text-right text-sm">
+                <div class="text-muted">Kurs</div>
+                <div class="font-semibold">1.28</div>
+                <div class="mt-1 text-xs text-muted">EV: 11.9%</div>
+                <div class="text-xs text-muted">Stake: 5.41%</div>
+              </div>
+            </div>
+            <a href="#" class="mt-3 inline-block text-xs">Szczegóły →</a>
+          </article>
+
+          <article class="rounded-lg border border-surfaceLight bg-surface p-4">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>La Liga</span>
+              <span>wt, 19 maj 21:30</span>
+            </div>
+            <h3 class="mt-2 font-medium">Barcelona <span class="text-muted">vs</span> Almeria</h3>
+            <div class="mt-2 text-sm">Typ: <span class="font-semibold">Powyżej 2.5 gola</span></div>
+            <div class="mt-3 flex items-end justify-between">
+              <div>
+                <div class="text-xs text-muted">Prawdopodobieństwo</div>
+                <div class="text-2xl font-bold text-accent">85.2%</div>
+                <div class="text-[11px] uppercase tracking-wider text-muted">HIGH confidence</div>
+              </div>
+              <div class="text-right text-sm">
+                <div class="text-muted">Kurs</div>
+                <div class="font-semibold">1.40</div>
+                <div class="mt-1 text-xs text-muted">EV: 19.3%</div>
+                <div class="text-xs text-muted">Stake: 8.20%</div>
+              </div>
+            </div>
+            <a href="#" class="mt-3 inline-block text-xs">Szczegóły →</a>
+          </article>
+
+          <article class="rounded-lg border border-surfaceLight bg-surface p-4">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>Bundesliga</span>
+              <span>śr, 20 maj 18:30</span>
+            </div>
+            <h3 class="mt-2 font-medium">Bayer Leverkusen <span class="text-muted">vs</span> Bochum</h3>
+            <div class="mt-2 text-sm">Typ: <span class="font-semibold">Wygrana gospodarza (1)</span></div>
+            <div class="mt-3 flex items-end justify-between">
+              <div>
+                <div class="text-xs text-muted">Prawdopodobieństwo</div>
+                <div class="text-2xl font-bold text-accent">82.6%</div>
+                <div class="text-[11px] uppercase tracking-wider text-muted">MEDIUM confidence</div>
+              </div>
+              <div class="text-right text-sm">
+                <div class="text-muted">Kurs</div>
+                <div class="font-semibold">1.32</div>
+                <div class="mt-1 text-xs text-muted">EV: 9.0%</div>
+                <div class="text-xs text-muted">Stake: 4.20%</div>
+              </div>
+            </div>
+            <a href="#" class="mt-3 inline-block text-xs">Szczegóły →</a>
+          </article>
+
+          <article class="rounded-lg border border-surfaceLight bg-surface p-4">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>Serie A</span>
+              <span>śr, 20 maj 20:45</span>
+            </div>
+            <h3 class="mt-2 font-medium">Napoli <span class="text-muted">vs</span> Empoli</h3>
+            <div class="mt-2 text-sm">Typ: <span class="font-semibold">Obie drużyny strzelą - TAK</span></div>
+            <div class="mt-3 flex items-end justify-between">
+              <div>
+                <div class="text-xs text-muted">Prawdopodobieństwo</div>
+                <div class="text-2xl font-bold text-warn">78.9%</div>
+                <div class="text-[11px] uppercase tracking-wider text-muted">MEDIUM confidence</div>
+              </div>
+              <div class="text-right text-sm">
+                <div class="text-muted">Kurs</div>
+                <div class="font-semibold">1.55</div>
+                <div class="mt-1 text-xs text-muted">EV: 22.3%</div>
+                <div class="text-xs text-muted">Stake: 7.25%</div>
+              </div>
+            </div>
+            <a href="#" class="mt-3 inline-block text-xs">Szczegóły →</a>
+          </article>
+
+          <article class="rounded-lg border border-surfaceLight bg-surface p-4">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>Ekstraklasa</span>
+              <span>czw, 21 maj 18:00</span>
+            </div>
+            <h3 class="mt-2 font-medium">Rakow Czestochowa <span class="text-muted">vs</span> Stal Mielec</h3>
+            <div class="mt-2 text-sm">Typ: <span class="font-semibold">Wygrana gospodarza (1)</span></div>
+            <div class="mt-3 flex items-end justify-between">
+              <div>
+                <div class="text-xs text-muted">Prawdopodobieństwo</div>
+                <div class="text-2xl font-bold text-warn">76.3%</div>
+                <div class="text-[11px] uppercase tracking-wider text-muted">MEDIUM confidence</div>
+              </div>
+              <div class="text-right text-sm">
+                <div class="text-muted">Kurs</div>
+                <div class="font-semibold">1.65</div>
+                <div class="mt-1 text-xs text-muted">EV: 25.9%</div>
+                <div class="text-xs text-muted">Stake: 7.85%</div>
+              </div>
+            </div>
+            <a href="#" class="mt-3 inline-block text-xs">Szczegóły →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ROI CHART -->
+      <section class="space-y-4 rounded-lg border border-surfaceLight bg-surface p-5">
+        <header class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold">📈 Historyczny ROI (30 dni)</h2>
+          <div class="flex gap-4 text-sm">
+            <div class="text-right">
+              <div class="text-[11px] uppercase tracking-wider text-muted">Hit rate</div>
+              <div class="font-semibold">68.2%</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] uppercase tracking-wider text-muted">ROI</div>
+              <div class="font-semibold text-accent">+12.45%</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] uppercase tracking-wider text-muted">Profit</div>
+              <div class="font-semibold">+124.50 PLN</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] uppercase tracking-wider text-muted">Max DD</div>
+              <div class="font-semibold">3.27%</div>
+            </div>
+          </div>
+        </header>
+        <div id="roi-chart" class="h-72 w-full"></div>
+      </section>
+
+      <!-- HISTORIA -->
+      <section class="rounded-lg border border-surfaceLight bg-surface">
+        <header class="flex items-center justify-between border-b border-surfaceLight p-5">
+          <h2 class="text-lg font-semibold">📋 Historia typów</h2>
+          <span class="text-xs text-muted">8 pozycji</span>
+        </header>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-surfaceLight/50 text-left text-xs uppercase tracking-wider text-muted">
+              <tr>
+                <th class="px-4 py-2">Mecz</th>
+                <th class="px-4 py-2">Liga</th>
+                <th class="px-4 py-2">Termin</th>
+                <th class="px-4 py-2">Typ</th>
+                <th class="px-4 py-2">Kurs</th>
+                <th class="px-4 py-2">P(wygrana)</th>
+                <th class="px-4 py-2">Status</th>
+                <th class="px-4 py-2"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-surfaceLight">
+                <td class="px-4 py-2">Liverpool <span class="text-muted">vs</span> Crystal Palace</td>
+                <td class="px-4 py-2 text-muted">Premier League</td>
+                <td class="px-4 py-2 text-muted">wt, 19 maj 21:00</td>
+                <td class="px-4 py-2">Wygrana gospodarza (1)</td>
+                <td class="px-4 py-2">1.28</td>
+                <td class="px-4 py-2 font-medium text-accent">87.4%</td>
+                <td class="px-4 py-2"><span class="text-xs text-muted">PENDING</span></td>
+                <td class="px-4 py-2"><a href="#" class="text-xs text-accent">Detale</a></td>
+              </tr>
+              <tr class="border-t border-surfaceLight">
+                <td class="px-4 py-2">Manchester City <span class="text-muted">vs</span> Tottenham</td>
+                <td class="px-4 py-2 text-muted">Premier League</td>
+                <td class="px-4 py-2 text-muted">ndz, 18 maj 17:30</td>
+                <td class="px-4 py-2">Powyżej 2.5 gola</td>
+                <td class="px-4 py-2">1.42</td>
+                <td class="px-4 py-2 font-medium text-accent">83.1%</td>
+                <td class="px-4 py-2"><span class="rounded-full px-2 py-0.5 text-xs pill-high">WYGRANY</span></td>
+                <td class="px-4 py-2"><a href="#" class="text-xs text-accent">Detale</a></td>
+              </tr>
+              <tr class="border-t border-surfaceLight">
+                <td class="px-4 py-2">Real Madrid <span class="text-muted">vs</span> Getafe</td>
+                <td class="px-4 py-2 text-muted">La Liga</td>
+                <td class="px-4 py-2 text-muted">sob, 17 maj 21:00</td>
+                <td class="px-4 py-2">Wygrana gospodarza (1)</td>
+                <td class="px-4 py-2">1.31</td>
+                <td class="px-4 py-2 font-medium text-accent">86.0%</td>
+                <td class="px-4 py-2"><span class="rounded-full px-2 py-0.5 text-xs pill-high">WYGRANY</span></td>
+                <td class="px-4 py-2"><a href="#" class="text-xs text-accent">Detale</a></td>
+              </tr>
+              <tr class="border-t border-surfaceLight">
+                <td class="px-4 py-2">Bayern Munich <span class="text-muted">vs</span> Mainz</td>
+                <td class="px-4 py-2 text-muted">Bundesliga</td>
+                <td class="px-4 py-2 text-muted">pt, 16 maj 20:30</td>
+                <td class="px-4 py-2">Powyżej 2.5 gola</td>
+                <td class="px-4 py-2">1.38</td>
+                <td class="px-4 py-2 font-medium text-warn">79.8%</td>
+                <td class="px-4 py-2"><span class="rounded-full px-2 py-0.5 text-xs" style="background:rgba(239,68,68,.15);color:#ef4444">PRZEGRANY</span></td>
+                <td class="px-4 py-2"><a href="#" class="text-xs text-accent">Detale</a></td>
+              </tr>
+              <tr class="border-t border-surfaceLight">
+                <td class="px-4 py-2">Inter Milan <span class="text-muted">vs</span> Torino</td>
+                <td class="px-4 py-2 text-muted">Serie A</td>
+                <td class="px-4 py-2 text-muted">czw, 15 maj 20:45</td>
+                <td class="px-4 py-2">Wygrana gospodarza (1)</td>
+                <td class="px-4 py-2">1.45</td>
+                <td class="px-4 py-2 font-medium text-warn">81.5%</td>
+                <td class="px-4 py-2"><span class="rounded-full px-2 py-0.5 text-xs pill-high">WYGRANY</span></td>
+                <td class="px-4 py-2"><a href="#" class="text-xs text-accent">Detale</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-surfaceLight px-6 py-4 text-xs text-muted">
+      ⚠️ Aplikacja edukacyjna. Hazard wiąże się z ryzykiem utraty środków.
+      Korzystając akceptujesz, że odpowiedzialność za decyzje finansowe spoczywa wyłącznie na Tobie.
+    </footer>
+
+    <script>
+      // Mała symulacja realistycznego ROI: 30 dni cwierc-Kelly z hit rate ~68%
+      const data = (() => {
+        let bk = 1000;
+        const points = [];
+        const start = new Date(2026, 3, 19);
+        const rand = (seed => () => (seed = (seed * 9301 + 49297) % 233280) / 233280)(42);
+        for (let i = 0; i < 30; i++) {
+          const won = rand() < 0.68;
+          const stake = bk * 0.05;
+          bk += won ? stake * 0.42 : -stake * 0.55;
+          const d = new Date(start);
+          d.setDate(start.getDate() + i);
+          points.push({
+            date: d.toLocaleDateString("pl-PL", { day: "2-digit", month: "short" }),
+            bankroll: Math.round(bk * 100) / 100,
+          });
+        }
+        return points;
+      })();
+
+      const e = React.createElement;
+      const {
+        ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid,
+      } = Recharts;
+
+      function Chart() {
+        return e(
+          ResponsiveContainer, { width: "100%", height: "100%" },
+          e(LineChart, { data },
+            e(CartesianGrid, { stroke: "#1f2a44", strokeDasharray: "3 3" }),
+            e(XAxis, { dataKey: "date", stroke: "#64748b", fontSize: 11 }),
+            e(YAxis, { stroke: "#64748b", fontSize: 11, domain: ["dataMin - 20", "dataMax + 20"] }),
+            e(Tooltip, {
+              contentStyle: { background: "#0b1220", border: "1px solid #1f2a44", borderRadius: 6 },
+              labelStyle: { color: "#cbd5e1" },
+            }),
+            e(Line, { type: "monotone", dataKey: "bankroll", stroke: "#10b981", strokeWidth: 2, dot: false, name: "Bankroll" })
+          )
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("roi-chart")).render(e(Chart));
+    </script>
+  </body>
+</html>
