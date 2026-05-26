@@ -27,6 +27,7 @@ export default function RootLayout({
             </div>
             <nav className="flex gap-4 text-sm">
               <a href="/">Dashboard</a>
+              <a href="/tygodniowe">TOP tygodnia</a>
               <a href="/api/docs" target="_blank" rel="noreferrer">
                 API
               </a>

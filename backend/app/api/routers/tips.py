@@ -21,9 +21,17 @@ from app.db.models import Match, Tip
 from app.db.session import get_db
 from app.ml.probability_model import ProbabilityModel
 from app.schemas.common import ConfidenceLevel, MatchSummary
-from app.schemas.tip import CouponLeg, CouponOut, TipDetail, TipOut
+from app.schemas.tip import (
+    CouponLeg,
+    CouponOut,
+    ScoreBreakdownOut,
+    TipDetail,
+    TipOut,
+    WeeklyTipOut,
+)
 from app.services.coupon_optimizer import build_daily_singles, build_weekly_ako
 from app.services.value_bets import TipCandidate, detect_value_bets
+from app.services.weekly_picks import rank_weekly_picks
 
 
 router = APIRouter(prefix="/tips", tags=["tips"])
@@ -146,6 +154,58 @@ def weekly_ako(
         horizon_days=horizon_days,
         generated_at=datetime.utcnow(),
     )
+
+
+@router.get("/weekly-top", response_model=List[WeeklyTipOut])
+def weekly_top(
+    horizon_days: int = Query(7, ge=1, le=21),
+    min_probability: float = Query(0.55, ge=0.0, le=1.0),
+    min_expected_value: float = Query(0.03, ge=0.0, le=1.0),
+    min_bookmakers: int = Query(1, ge=1, le=20),
+    limit: int = Query(20, ge=1, le=100),
+    db: Session = Depends(get_db),
+    model: ProbabilityModel = Depends(get_model),
+) -> List[WeeklyTipOut]:
+    """Top N typów na nadchodzący tydzień, posortowanych composite score.
+
+    Score łączy: model probability (0.45) + EV (0.30) + market consensus (0.15)
+    + Kelly stake (0.10). Szczegóły w `app/services/weekly_picks.py`.
+    """
+    horizon_hours = horizon_days * 24
+    candidates, matches_by_id = _generate_candidates(db, model, horizon_hours)
+    ranked = rank_weekly_picks(
+        candidates,
+        matches_by_id,
+        horizon_days=horizon_days,
+        min_probability=min_probability,
+        min_expected_value=min_expected_value,
+        min_bookmakers=min_bookmakers,
+        limit=limit,
+    )
+
+    return [
+        WeeklyTipOut(
+            id=None,
+            match=MatchSummary.model_validate(matches_by_id[pick.candidate.match_id]),
+            selection=pick.candidate.selection,
+            probability=round(pick.candidate.probability, 4),
+            confidence=ConfidenceLevel.from_float(pick.candidate.confidence),
+            avg_odds=pick.candidate.avg_odds,
+            best_odds=pick.candidate.best_odds,
+            expected_value=pick.candidate.expected_value,
+            suggested_stake_pct=pick.candidate.suggested_stake_pct,
+            rank=pick.rank,
+            score=ScoreBreakdownOut(
+                probability=pick.score.probability,
+                expected_value=pick.score.expected_value,
+                market_consensus=pick.score.market_consensus,
+                kelly_stake=pick.score.kelly_stake,
+                n_bookmakers=pick.score.n_bookmakers,
+                composite=pick.score.composite,
+            ),
+        )
+        for pick in ranked
+    ]
 
 
 @router.get("/all", response_model=List[TipOut])
