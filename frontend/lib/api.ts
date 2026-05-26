@@ -38,6 +38,20 @@ export type Tip = {
   suggested_stake_pct: number;
 };
 
+export type ScoreBreakdown = {
+  probability: number;
+  expected_value: number;
+  market_consensus: number;
+  kelly_stake: number;
+  n_bookmakers: number;
+  composite: number;
+};
+
+export type WeeklyTip = Tip & {
+  rank: number;
+  score: ScoreBreakdown;
+};
+
 export type TipDetail = Tip & {
   rationale: Record<string, number | string>;
   created_at: string | null;
@@ -117,6 +131,22 @@ export const api = {
     request<Coupon>(
       `/api/tips/weekly-ako?horizon_days=${days}&min_legs=${minLegs}&max_legs=${maxLegs}`,
     ),
+  weeklyTop: (params: {
+    days?: number;
+    minProbability?: number;
+    minExpectedValue?: number;
+    minBookmakers?: number;
+    limit?: number;
+  } = {}) => {
+    const qs = new URLSearchParams({
+      horizon_days: String(params.days ?? 7),
+      min_probability: String(params.minProbability ?? 0.55),
+      min_expected_value: String(params.minExpectedValue ?? 0.03),
+      min_bookmakers: String(params.minBookmakers ?? 1),
+      limit: String(params.limit ?? 20),
+    });
+    return request<WeeklyTip[]>(`/api/tips/weekly-top?${qs.toString()}`);
+  },
   backtest: (days = 30) => request<Backtest>(`/api/backtest?days=${days}`),
   refresh: () =>
     request<{ status: string; inserted: number }>("/api/refresh", {

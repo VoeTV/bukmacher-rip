@@ -34,6 +34,24 @@ class TipDetail(TipOut):
     won: Optional[bool] = None
 
 
+class ScoreBreakdownOut(BaseModel):
+    """Rozbicie composite score - każdy komponent osobno do UI."""
+
+    probability: float = Field(ge=0.0, le=1.0)
+    expected_value: float
+    market_consensus: float = Field(ge=0.0, le=1.0)
+    kelly_stake: float = Field(ge=0.0)
+    n_bookmakers: int = Field(ge=0)
+    composite: float = Field(ge=0.0, le=1.0)
+
+
+class WeeklyTipOut(TipOut):
+    """Pick tygodniowy - TipOut + ranking + score components."""
+
+    rank: int = Field(ge=1)
+    score: ScoreBreakdownOut
+
+
 class CouponLeg(BaseModel):
     """Jedno zdarzenie wewnątrz kuponu AKO."""
 
